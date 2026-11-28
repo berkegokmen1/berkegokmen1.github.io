@@ -1,14 +1,14 @@
 // The opening row: three real-robot runs of CDS, one for each way of giving the target (Qwen points at it, a person
-// clicks it, a person presses direction keys). Built from the player groups of real.js. Each run plays by itself (muted)
+// clicks it, a person presses direction keys). Built from the player groups of real.js. Each run plays by itself (muted, faster than the recording)
 // on its own clock and starts again a few seconds after it ends, until the visitor clicks it; a run off the screen waits.
 // Nothing moves when the visitor asks for reduced motion.
 (function () {
   var K = window.CDS, $ = K.$, R = K.REAL, host = $("heroPlayers");
-  // [recording, how the target is given, overlays drawn on it, words after the instruction]
+  // [recording, how the target is given, overlays drawn on it, words after the instruction, times the speed of the recording]
   var CLIPS = [
-    ["vlm_banana", "Qwen points at the target", ["points", "dot", "trail"], ""],
-    ["corn_cds", "A person clicks the target", ["dot", "target", "trail"], ""],
-    ["stack5_cds", "A person steers with keys", ["dot", "keys", "trail"], " · five cups"]
+    ["vlm_banana", "Qwen points at the target", ["points", "dot", "trail"], "", 2],
+    ["corn_cds", "A person clicks the target", ["dot", "target", "trail"], "", 2],
+    ["stack5_cds", "A person steers with keys", ["dot", "keys", "trail"], " · five cups", 3]
   ];
   if (!host || !K.Group || !K.mountGroup) return;
   for (var i = 0; i < CLIPS.length; i++) if (!R[CLIPS[i][0]]) return;
@@ -20,7 +20,7 @@
     var tile = K.el("div", { class: "tile" }, host), box = K.el("div", {}, tile), ctl = K.el("div", { class: "controls", style: "display:none" }, tile);
     K.el("p", { class: "ttask" }, tile, "“" + d.task + "”" + c[3]);
     var g = K.mountGroup("hero" + i, new K.Group([d], box, ctl, null, [["show", "", true, c[2], 1]]));
-    g.players[0].fit = true; g.set(0);
+    g.players[0].fit = true; g.set(0); g.setRate(c[4]);
     var t = { g: g, auto: !still, visible: true, endAt: 0, byScript: false };
     g.btn.addEventListener("click", function () { if (!t.byScript) t.auto = false; });          // the visitor took over this run
     if ("IntersectionObserver" in window) {

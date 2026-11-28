@@ -602,3 +602,14 @@ details.mdetail > .phase:first-of-type { margin-top: 18px; }
   .players.teaser { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .players.teaser:empty { aspect-ratio: .34 / 1; }
 }
+
+/* ---- rows of sample buttons stay on one line; on a narrow screen the row scrolls sideways and its cut edge fades out */
+.seg.line { display: flex; flex: 1 1 100%; flex-wrap: nowrap; min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.seg.line::-webkit-scrollbar { display: none; }
+.seg.line > button { flex: none; white-space: nowrap; }
+.seg.line.fr { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+.seg.line.fl { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); }
+.seg.line.fl.fr { -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+/* playback speed, after the time under the players: 1x is the recording as stored */
+.rate { flex: none; display: inline-flex; gap: 4px; }
+#realCtl .rate button, #vlmCtl .rate button, #simCtl .rate button { font-size: 13.5px; line-height: 1.35; padding: 1px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; }

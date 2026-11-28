@@ -178,7 +178,7 @@ html:not(.gate) #gate { display: none; }
   <p>Compared on the same object layouts, the policy alone succeeds in 32% of the trials, FRS in 45% and CDS in 79%. A
   partial success counts as half. The three runs below start from the same layout and play on one clock.</p>
   <div class="panel labelled">
-    <div class="controls"><div class="seg" id="realTabs"></div><span class="pill instr" id="realTask"></span></div>
+    <div class="controls"><div class="seg line" id="realTabs"></div><span class="pill instr" id="realTask"></span></div>
     <div class="players" id="realPlayers"></div>
     <div class="controls" id="realCtl"></div>
     <div class="controls" id="realToggles"></div>
@@ -190,7 +190,7 @@ html:not(.gate) #gate { display: none; }
   <p>Here no person gives the target. A vision-language model (Qwen) reads the instruction once, lists the steps and
   points at each object and place in the image. CDS steers the gripper to those points.</p>
   <div class="panel labelled">
-    <div class="controls"><div class="seg" id="vlmTabs"></div><span class="pill instr" id="vlmTask"></span></div>
+    <div class="controls"><div class="seg line" id="vlmTabs"></div><span class="pill instr" id="vlmTask"></span></div>
     <div class="players one" id="vlmPlayers"></div>
     <div class="controls" id="vlmCtl"></div>
     <div class="controls" id="vlmToggles"></div>
@@ -206,9 +206,9 @@ html:not(.gate) #gate { display: none; }
   <p>All clips of a group start from the same scene and play on one clock. The outcome of each run appears when it
   ends.</p>
   <div class="panel labelled">
-    <div class="controls"><div class="seg" id="simSets"></div></div>
+    <div class="controls"><div class="seg line" id="simSets"></div></div>
     <p class="note" id="simNote"></p>
-    <div class="controls"><div class="seg small" id="simGroups"></div></div>
+    <div class="controls"><div class="seg small line" id="simGroups"></div></div>
     <div class="controls"><span class="pill instr" id="simTask"></span></div>
     <div class="players four" id="simPlayers"></div>
     <div class="controls" id="simCtl"></div>

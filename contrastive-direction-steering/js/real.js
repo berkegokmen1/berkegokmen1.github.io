@@ -4,6 +4,7 @@
   var KEYS = { "key forward": "W", "key back": "S", "key left": "A", "key right": "D", "key up": "Q", "key down": "E" };
   var OUTCOL = { "task success": C.cds, "success": C.cds, "partial": C.frs };
   var COLM = { "policy alone": "#ff6b5a", "FRS": "#f0b040", "CDS": "#3fd07a" };
+  var RATES = [1, 2, 4], chosen = {};               // playback speeds offered under the players (1 = the recording as stored); the choice per panel
 
   function Player(parent, d) {
     var self = this; this.d = d; this.dur = d.n / d.fps;
@@ -26,10 +27,11 @@
   Player.prototype.sync = function (T, playing, rate) {
     var v = this.v, w = this.w && this.w.getAttribute("src") ? this.w : null, end = T >= this.dur - 0.04;
     v.playbackRate = rate; if (w) w.playbackRate = rate;
+    var slack = 0.25 * Math.max(1, rate);               // faster playback drifts further between two frames before a seek is worth it
     if (playing && !end) {                               // a clip still loading is never sought again: each seek would restart its download
       if (v.paused) { if (Math.abs(v.currentTime - T) > 0.04) v.currentTime = T; v.play().catch(function () {}); }
-      else if (ready(v) && Math.abs(v.currentTime - T) > 0.25) v.currentTime = T;
-      if (w) { if (w.paused) { w.currentTime = v.currentTime; w.play().catch(function () {}); } else if (ready(w) && Math.abs(w.currentTime - v.currentTime) > 0.2) w.currentTime = v.currentTime; }
+      else if (ready(v) && Math.abs(v.currentTime - T) > slack) v.currentTime = T;
+      if (w) { if (w.paused) { w.currentTime = v.currentTime; w.play().catch(function () {}); } else if (ready(w) && Math.abs(w.currentTime - v.currentTime) > slack) w.currentTime = v.currentTime; }
     } else { if (!v.paused) v.pause(); if (w && !w.paused) w.pause(); if (end) this.seek(this.dur); }
     this.out.classList.toggle("show", end);
     this.draw();
@@ -105,7 +107,7 @@
     if (this.side) this.side(cur, held, msg, f);
   };
 
-  // a set of clips on one clock: play / pause, scrub (keeps playing), frame steps, speed, overlay switches
+  // a set of clips on one clock: play / pause, scrub (keeps playing), speed, overlay switches
   function Group(datas, playersEl, ctlEl, togEl, toggles) {
     var self = this; this.T = 0; this.playing = false; this.rate = 1; this.opt = {};
     K.clear(playersEl); K.clear(ctlEl); if (togEl) K.clear(togEl);
@@ -116,6 +118,9 @@
     this.sl = K.el("input", { type: "range", min: 0, max: this.dur, step: 1 / 30, value: 0, "aria-label": "position in the recording" }, ctlEl);
     this.sl.addEventListener("input", function () { self.set(+this.value); });
     this.lab = K.el("span", { class: "pill" }, ctlEl, "");
+    this.rateEl = K.el("span", { class: "rate", role: "group", "aria-label": "playback speed" }, ctlEl);
+    this.rateBtns = RATES.map(function (r) { var b = K.el("button", { type: "button", title: r === 1 ? "speed of the recording" : r + " times faster" }, self.rateEl, r + "×"); b.addEventListener("click", function () { self.setRate(r, true); }); return b; });
+    this.setRate(1);
     // timeline: one row per clip, coloured by what happened in each policy call; click or drag to jump
     var host = ctlEl.parentNode; [].slice.call(host.querySelectorAll(".tlwrap")).forEach(function (n) { if (n._for === ctlEl) host.removeChild(n); });
     if (!datas[0].plain) {
@@ -147,6 +152,11 @@
     });
     if (this.tlWrap) this.tlWrap.style.display = this.opt.tl ? "" : "none";
   }
+  Group.prototype.setRate = function (r, byVisitor) {   // r times the speed of the recording; a visitor's choice also holds for the next clips of the panel
+    this.rate = r; if (byVisitor && this.key) chosen[this.key] = r;
+    this.rateBtns.forEach(function (b, i) { var on = RATES[i] === r; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    this.players.forEach(function (p) { p.v.playbackRate = r; if (p.w) p.w.playbackRate = r; });
+  };
   Group.prototype.redraw = function () { this.players.forEach(function (p) { p.draw(); }); };
   Group.prototype.apply = function () { var T = this.T; this.players.forEach(function (p) { p.v.pause(); if (p.w) p.w.pause(); p.seek(T); p.out.classList.toggle("show", T >= p.dur - 0.04); p.draw(); }); this.ui(); };
   Group.prototype.set = function (t) {                 // jump to a time; a playing group goes on playing from there
@@ -186,7 +196,8 @@
   var groups = {};
   var offObs = {};
   function mount(key, g) {                               // one group per place; a playing group pauses when it leaves the screen
-    if (groups[key]) groups[key].stop(); groups[key] = g;
+    if (groups[key]) groups[key].stop(); groups[key] = g; g.key = key;
+    if (chosen[key]) g.setRate(chosen[key]);
     if (offObs[key]) offObs[key].disconnect();
     if (key.indexOf("hero") !== 0 && "IntersectionObserver" in window && g.players[0]) {   // the opening row (hero.js) handles this itself
       offObs[key] = new IntersectionObserver(function (es) { if (!es[es.length - 1].isIntersecting && g.playing) g.btn.click(); });
@@ -196,10 +207,10 @@
   }
 
   // ---- same layout, three ways (large clips)
-  var LAYOUTS = [["carrot on the green plate", ["carrot_base", "carrot_frs", "carrot_cds"]], ["corn on the blue plate", ["corn_base", "corn_frs", "corn_cds"]],
-    ["furthest of three cups", ["cup_base", "cup_frs", "cup_cds"]],
-    ["stack three cups", ["stack_base", "stack_frs", "stack_cds"]], ["stack four cups", ["stack4_base", "stack4_frs", "stack4_cds"]], ["stack five cups", ["stack5_base", "stack5_frs", "stack5_cds"]],
-    ["monkey on the blue plate", ["monkey_base", "monkey_frs", "monkey_cds"]]];
+  var LAYOUTS = [["carrot", ["carrot_base", "carrot_frs", "carrot_cds"]], ["corn", ["corn_base", "corn_frs", "corn_cds"]],   // short names: the instruction is shown under the row
+    ["furthest cup", ["cup_base", "cup_frs", "cup_cds"]],
+    ["stack 3 cups", ["stack_base", "stack_frs", "stack_cds"]], ["stack 4 cups", ["stack4_base", "stack4_frs", "stack4_cds"]], ["stack 5 cups", ["stack5_base", "stack5_frs", "stack5_cds"]],
+    ["monkey", ["monkey_base", "monkey_frs", "monkey_cds"]]];
   var TOG = [["show", "", true, ["dot", "target", "keys", "trail"], 1], ["detail", "", false, ["base", "steered", "read", "tl"], 1], ["wrist", "", true, null, 1]];
   function layout(i) {
     var g = mount("real", new Group(LAYOUTS[i][1].map(function (id) { return R[id]; }), $("realPlayers"), $("realCtl"), $("realToggles"), TOG));
@@ -279,7 +290,7 @@
     function pick() {
       var gs = SIM.filter(function (g) { return g.set === SETS[cur.set][0]; });
       cur.g = Math.min(cur.g, gs.length - 1);
-      K.seg($("simGroups"), gs.map(function (g) { return (g.set === "A" ? g.policy + " · " : "") + g.task.trim().replace(/\.$/, ""); }), function (i) { cur.g = i; play(gs); }, cur.g);
+      K.seg($("simGroups"), gs.map(function (g) { return g.set === "A" ? g.policy : g.task.trim().replace(/\.$/, ""); }), function (i) { cur.g = i; play(gs); }, cur.g);   // the task is shown under the row
       $("simNote").textContent = NOTE[SETS[cur.set][0]]; play(gs);
     }
     function play(gs) {

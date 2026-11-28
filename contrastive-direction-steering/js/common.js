@@ -41,8 +41,19 @@
       b.addEventListener("click", function () { pick(i); });
       return b;
     });
+    // a row of class "line" stays on one line: when it does not fit it scrolls sideways, the picked button is brought
+    // into view and a cut edge fades out
+    function edges() { var m = parent.scrollWidth - parent.clientWidth; parent.classList.toggle("fl", m > 1 && parent.scrollLeft > 1); parent.classList.toggle("fr", m > 1 && parent.scrollLeft < m - 1); }
+    function show(b, smooth) {
+      if (parent.scrollWidth - parent.clientWidth <= 1) return;
+      var a = parent.getBoundingClientRect(), r = b.getBoundingClientRect(), dx = r.left < a.left + 8 ? r.left - a.left - 48 : r.right > a.right - 8 ? r.right - a.right + 48 : 0;
+      if (dx) { if (smooth && parent.scrollBy) parent.scrollBy({ left: dx, behavior: "smooth" }); else parent.scrollLeft += dx; }
+    }
+    var line = parent.classList.contains("line");
+    if (line && !parent._line) { parent._line = 1; parent.addEventListener("scroll", edges, { passive: true }); window.addEventListener("resize", edges); if (document.fonts && document.fonts.ready) document.fonts.ready.then(edges); }
     function pick(i, silent) {
       btns.forEach(function (b, j) { b.classList.toggle("on", i === j); b.setAttribute("aria-pressed", i === j); });
+      if (line && btns[i]) { show(btns[i], !silent); edges(); }
       if (!silent) onPick(i);
     }
     pick(start || 0, true);
