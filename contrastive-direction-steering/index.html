@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unlocking Hidden Skills of Generalist Robot Policies by Steering Them in the Right Direction</title>
+<meta name="description" content="Contrastive Direction Steering (CDS) learns reusable steering directions for a frozen generalist robot policy, without labels or weight updates, and uses them at test time to push the policy's motion toward a target.">
+<meta name="author" content="Ahmet Berke Gokmen, Atakan Topcu, Fiona Ryan, Yutong Bai, Sergey Levine, Trevor Darrell">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unlocking Hidden Skills of Generalist Robot Policies by Steering Them in the Right Direction">
+<meta property="og:description" content="A frozen generalist robot policy is steered toward the right object and place with directions learned once, without labels or weight updates.">
+<!-- Link preview on X and other sites: full addresses (X ignores a relative path). The page is hosted at this address. -->
+<meta property="og:url" content="https://berkegokmen1.github.io/contrastive-direction-steering/">
+<meta property="og:image" content="https://berkegokmen1.github.io/contrastive-direction-steering/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://berkegokmen1.github.io/contrastive-direction-steering/img/card.jpg">
+<link rel="canonical" href="https://berkegokmen1.github.io/contrastive-direction-steering/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav id="nav" aria-label="Sections of the page">
+  <div class="navin">
+    <a class="brand" href="#top" aria-label="Contrastive Direction Steering, top of the page">Contrastive Direction Steering</a>
+    <div class="links">
+      <a href="#method">Method</a>
+      <a href="#real">Real robot</a>
+      <a href="#sim">Simulation</a>
+      <a href="#cite">Cite</a>
+    </div>
+  </div>
+  <div id="prog" aria-hidden="true"></div>
+</nav>
+
+<main id="main">
+
+<header class="hero" id="top">
+  <div class="herotop acad">
+    <h1><span>Unlocking Hidden Skills of Generalist Robot Policies</span> <span>by Steering Them in the Right Direction</span></h1>
+    <ul class="authors" aria-label="Authors">
+      <li><a data-person="gokmen">Ahmet Berke Gokmen</a></li>
+      <li><a data-person="topcu">Atakan Topcu</a></li>
+      <li><a data-person="ryan">Fiona Ryan</a></li>
+      <li><a data-person="bai">Yutong Bai</a></li>
+      <li><a data-person="levine">Sergey Levine</a></li>
+      <li><a data-person="darrell">Trevor Darrell</a></li>
+    </ul>
+    <p class="affil">UC Berkeley</p>
+    <p class="actions">
+      <a class="btn" data-link="paper"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5h-10.500z M12 2.5v3.5h3.5 M7.500 10h5 M7.500 13h5" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"/></svg>Paper<span class="soonTxt" hidden>&nbsp;· soon</span></a>
+      <a class="btn" data-link="arxiv"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 5.500h8v12h-8z M4.500 14.500v-12h8 M10 10h3 M10 13h3" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"/></svg>arXiv<span class="soonTxt" hidden>&nbsp;· soon</span></a>
+      <button type="button" class="btn" data-video><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.500l8 4.500l-8 4.500z" fill="currentColor"/></svg>Video · 3 min</button>
+      <a class="btn" data-link="code"><svg class="logo" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code<span class="soonTxt" hidden>&nbsp;· soon</span></a>
+      <a class="btn" data-link="x"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X post<span class="soonTxt" hidden>&nbsp;· soon</span></a>
+      <a class="btn" data-link="bibtex"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11.500c0-3 1.500-5 4-6 M11 11.500c0-3 1.500-5 4-6" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/><circle cx="5.700" cy="12.500" r="2" fill="currentColor"/><circle cx="12.700" cy="12.500" r="2" fill="currentColor"/></svg>BibTeX</a>
+    </p>
+    <div class="abstract" id="abstract">
+      <h2>Abstract</h2>
+      <p>Generalist robot policies learn manipulation skills across many scenes, but can repeatedly produce the wrong motion when a task requires reaching a different object or destination. Often the policy can produce the needed motion but does not choose it. Steering adjusts a policy toward a desired outcome at test time, interactively or autonomously, but earlier methods act on the initial noise of the policy’s sampler and struggle to change the action distribution sufficiently. We show that a correct action that is unlikely in the policy's distribution is reached from the noise only by a rare sample, while a small push at every denoising step reaches it directly. We introduce Contrastive Direction Steering (CDS), an unsupervised method that learns reusable steering directions in the flow matching space from existing training data, without labels or weight updates. Each direction is an offset to the policy’s action representations that changes its predictions consistently across scenes. At inference, a target position from a person or a vision-language model determines which directions are applied. Across vision-language-action policies and world action models, CDS achieves 3.7 to 7.8 times the base-policy success rate on held-out LIBERO tasks, improves task success by 25% relative on RoboLab-120, and raises the score on a real Franka arm from 32% to 79%.</p>
+    </div>
+  </div>
+
+  <div class="panel labelled" id="heroPanel">
+    <div class="players teaser" id="heroPlayers"></div>
+    <p class="note">π0.5-DROID on a real Franka arm, weights unchanged. Qwen points at each object and place, a person clicks
+    the target, or a person presses direction keys; CDS steers the gripper toward the target or in the pressed direction.
+    The recordings are sped up.</p>
+  </div>
+</header>
+
+<section id="method">
+  <h2>Method</h2>
+  <p class="lead">CDS adds a weighted sum of learned steering directions <span class="m">b<sub>k</sub></span> to the action tokens
+  <span class="m">h<sub>τ</sub></span> of the frozen policy at every denoising step <span class="m">τ</span>.</p>
+  <p class="eq" aria-label="h tau is replaced by h tau plus the sum over k of alpha k times b k"><span class="m">h<sub>τ</sub> ← h<sub>τ</sub> + ∑<sub>k</sub> α<sub>k</sub> b<sub>k</sub></span></p>
+
+  <div class="pipe">
+    <div class="steps" id="pipeSteps"></div>
+    <div class="scrollx"><canvas id="pipe" class="view wide" width="1120" height="400" aria-label="Animated overview of the method in six stages: the frozen policy, adding a direction, its effect, the contrast between effects, measuring each direction, and applying directions toward a target."></canvas></div>
+    <p id="pipeText"></p>
+    <button type="button" id="pipePlay" class="dgplay">Pause</button>
+  </div>
+
+  <details class="mdetail" id="methodMore">
+    <summary><span class="t">Method in detail</span><span class="s">discover the directions · steer toward a target · why push inside the flow</span></summary>
+    <div class="phase">
+      <div class="phead"><h3>1. Discover the directions</h3><span class="when">once, offline, no labels</span></div>
+      <div class="dgbar">
+        <div class="dirpick" id="dirPick" role="group" aria-label="Direction shown"></div>
+        <div class="modesw" id="learnMode" role="group" aria-label="Stage shown"><button type="button">Before learning</button><button type="button">Learned</button></div>
+        <button type="button" class="dgplay" id="dirPlay" hidden>Play the loop</button>
+      </div>
+      <div class="dg dg-a">
+        <canvas data-dg="scenes" role="img" aria-label="Animation. One direction is added to the policy in three scenes. At the start it changes the predicted motion differently in each scene. Once learned, it changes the motion the same way in every scene."></canvas>
+        <canvas data-dg="effects" role="img" aria-label="Animation. The effects of six directions as points on a circle. During learning, the effects of the same direction move together and the effects of different directions spread apart."></canvas>
+      </div>
+      <p class="dgcap">The same direction causes the same change in every scene. Different directions cause different changes.</p>
+    </div>
+
+    <div class="phase">
+      <div class="phead"><h3>2. Steer toward a target</h3><span class="when">at every policy call</span></div>
+      <div class="dgbar">
+        <div class="modesw" id="steerMode" role="group" aria-label="Steering mode"><button type="button" class="on">Lookup</button><button type="button">Grad</button></div>
+        <span class="dgsrc">The target comes from <b>a click</b>, <b>a vision-language model</b> or <b>direction keys</b>.</span>
+      </div>
+      <div class="dg dg-b">
+        <canvas data-dg="steerscene" role="img" aria-label="Animation. The policy alone reaches for the wrong object. A target marks the right one. The needed move is the gap between the two, and the steered motion ends at the target."></canvas>
+        <canvas data-dg="steerpick" role="img" aria-label="Animation. The measured effects of eight directions as arrows, with the needed move. Lookup selects the closest arrow and scales it. Grad gives a strength to every direction so that their sum equals the needed move."></canvas>
+      </div>
+      <p class="dgcap" id="steerCap">Lookup picks the one direction whose measured effect best matches the needed move, and scales it.</p>
+    </div>
+
+    <div class="why">
+      <h3>Why push inside the flow and not through the noise</h3>
+      <div class="dg dg-c">
+        <figure>
+          <figcaption class="dgt">Through the noise</figcaption>
+          <canvas data-dg="noise" role="img" aria-label="Animation. Most noise samples flow to the familiar motion. Only rare samples in the tail of the noise distribution flow to the right motion, so the noise has to be changed by a large amount."></canvas>
+          <p>The shaded tail is the small part of the noise that flows to the right motion. The sampler rarely draws it.</p>
+        </figure>
+        <figure>
+          <figcaption class="dgt cds">Inside the flow</figcaption>
+          <canvas data-dg="flow" role="img" aria-label="Animation. From the same noise sample, a small push at every denoising step bends the path to the right motion. The action distribution tilts: the familiar motion loses weight and the right motion gains it."></canvas>
+          <p>A small push at every step moves weight from the familiar motion to the right one.</p>
+        </figure>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section id="real">
+  <h2>Real robot</h2>
+  <p class="lead">We run π0.5-DROID on a Franka arm with one exterior and one wrist camera, with the policy weights
+  unchanged. The tasks are eight pick-and-place instructions, picking up the furthest of several cups, and stacking
+  cups. FRS and CDS receive the same targets.</p>
+  <p>Compared on the same object layouts, the policy alone succeeds in 32% of the trials, FRS in 45% and CDS in 79%. A
+  partial success counts as half. The three runs below start from the same layout and play on one clock.</p>
+  <div class="panel labelled">
+    <div class="controls"><div class="seg" id="realTabs"></div><span class="pill instr" id="realTask"></span></div>
+    <div class="players" id="realPlayers"></div>
+    <div class="controls" id="realCtl"></div>
+    <div class="controls" id="realToggles"></div>
+    <p class="note">FRS and CDS get the same target (yellow ring). For “stack the cups” the target comes from direction
+    keys. The outcome of each run appears when it ends. The recordings are sped up.</p>
+  </div>
+
+  <h3 class="sub" id="vlm">Targets from a vision-language model</h3>
+  <p>Here no person gives the target. A vision-language model (Qwen) reads the instruction once, lists the steps and
+  points at each object and place in the image. CDS steers the gripper to those points.</p>
+  <div class="panel labelled">
+    <div class="controls"><div class="seg" id="vlmTabs"></div><span class="pill instr" id="vlmTask"></span></div>
+    <div class="players one" id="vlmPlayers"></div>
+    <div class="controls" id="vlmCtl"></div>
+    <div class="controls" id="vlmToggles"></div>
+  </div>
+</section>
+
+<section id="sim">
+  <h2>Simulation</h2>
+  <p class="lead">We learn a set of directions for π0, π0.5, FastWAM and Cosmos Policy and evaluate on held-out LIBERO
+  tasks, on the LIBERO-PRO perturbations, and with π0.5-DROID on RoboLab-120.</p>
+
+  <h3 class="sub">Compared with other steering methods</h3>
+  <p>All clips of a group start from the same scene and play on one clock. The outcome of each run appears when it
+  ends.</p>
+  <div class="panel labelled">
+    <div class="controls"><div class="seg" id="simSets"></div></div>
+    <p class="note" id="simNote"></p>
+    <div class="controls"><div class="seg small" id="simGroups"></div></div>
+    <div class="controls"><span class="pill instr" id="simTask"></span></div>
+    <div class="players four" id="simPlayers"></div>
+    <div class="controls" id="simCtl"></div>
+  </div>
+  <dl class="baselines">
+    <div><dt>FRS</dt><dd>reverses the sampler from a reference action toward the target.</dd></div>
+    <div><dt>Flow Control</dt><dd>writes the direction of the target into the starting noise.</dd></div>
+    <div><dt>AFI</dt><dd>detects stalled or incorrect approaches and searches for waypoints.</dd></div>
+    <div><dt>COAST</dt><dd>filters hidden states with conceptors fitted to rollout outcomes.</dd></div>
+    <div><dt>Reach</dt><dd>moves the gripper straight to the target with a position controller.</dd></div>
+  </dl>
+
+</section>
+
+<section id="cite">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button type="button" class="copy" data-copy="bibText">Copy</button>
+<pre id="bibText">@article{gokmen2026unlocking,
+  title   = {Unlocking Hidden Skills of Generalist Robot Policies
+             by Steering Them in the Right Direction},
+  author  = {Gokmen, Ahmet Berke and Topcu, Atakan and Ryan, Fiona and
+             Bai, Yutong and Levine, Sergey and Darrell, Trevor},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+  </div>
+  <details class="more refs">
+    <summary>Policies, benchmarks and methods named on this page</summary>
+    <ol>
+      <li>Black et al. π0: A Vision-Language-Action Flow Model for General Robot Control. RSS 2025.</li>
+      <li>Black et al. π0.5: a Vision-Language-Action Model with Open-World Generalization. CoRL 2025.</li>
+      <li>Yuan et al. Fast-WAM: Do World Action Models Need Test-time Future Imagination? arXiv:2603.16666, 2026.</li>
+      <li>Kim et al. Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning. arXiv:2601.16163, 2026.</li>
+      <li>Liu et al. LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning. NeurIPS 2023.</li>
+      <li>Zhou et al. LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models beyond Memorization. arXiv:2510.03827, 2025.</li>
+      <li>Yang et al. RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies. RSS 2026.</li>
+      <li>Tang et al. Improving Robotic Generalist Policies via Flow Reversal Steering (FRS). arXiv:2606.13675, 2026.</li>
+      <li>Kao et al. Flow Control: Steering Vision-Language-Action Models with Simple Real-Time Inputs. CoRL 2026.</li>
+      <li>Xu et al. Affordance Field Intervention (AFI): Enabling VLAs to Escape Memory Traps in Robotic Manipulation. CVPR 2026.</li>
+      <li>Miao et al. Contrastive Conceptor Activation Steering (COAST): Unlocking Vision-Language-Action Models through Hidden States. arXiv:2605.17144, 2026.</li>
+      <li>Qwen Team. Qwen3.8-Max: A New Bar for Coding and Cowork. 2026.</li>
+      <li>Dalva and Yanardag. NoiseCLR: A Contrastive Learning Approach for Unsupervised Discovery of Interpretable Directions in Diffusion Models. CVPR 2024.</li>
+    </ol>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <div class="footin">
+    <p>All numbers on this page are those of the paper and its appendix.</p>
+    <p>This page loads nothing from other sites and stores nothing in your browser.</p>
+  </div>
+</footer>
+
+<div id="vmodal" class="vmodal" hidden role="dialog" aria-modal="true" aria-label="Overview video, three minutes, with narration and captions">
+  <div class="vbox">
+    <div class="vhead"><span>The paper in three minutes · narrated, with captions</span><button type="button" class="vclose">Close</button></div>
+    <video controls playsinline preload="none" width="1920" height="1080" data-file="media/overview.mp4" data-poster="img/video_poster.jpg"></video>
+  </div>
+</div>
+<div id="zoom" class="zoom" hidden tabindex="-1" role="dialog" aria-label="Figure at full size. Press Escape or click to close."><img alt=""></div>
+
+<script>
+// Scripts load after the page has been laid out and in the order they need. The recordings and their players come first;
+// The drawings write their labels in LM Mono, so the fonts are waited for first (at most 1.5 s).
+(function () {
+  function load(list, done) {
+    var n = list.length;
+    list.forEach(function (f) { var s = document.createElement("script"); s.src = f; s.async = false; s.onload = s.onerror = function () { if (!--n && done) done(); }; document.body.appendChild(s); });
+  }
+  function near(id, fn, margin) {
+    var el = document.getElementById(id);
+    if (!el || !("IntersectionObserver" in window)) { fn(); return; }
+    var o = new IntersectionObserver(function (es) { for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { o.disconnect(); fn(); return; } }, { rootMargin: (margin || "1000px") + " 0px" });
+    o.observe(el);
+  }
+  var started = false;
+  function start() {
+    if (started) return; started = true;
+    load(["data/real_all.js", "data/sim.js", "js/common.js", "js/lazy.js", "js/real.js", "js/hero.js", "js/site.js", "js/fx.js"], function () {
+    });
+    // the method drawings (data/method.js is 350 KB) load once the method section is near the screen
+    near("method", function () { load(["data/method.js", "js/pipeline.js", "js/diagrams.js"], function () {
+      var d = document.getElementById("methodMore");   // drawings in the closed part are sized when it opens
+      if (d) d.addEventListener("toggle", function () { if (window.CDS && window.CDS.paintDiagrams) window.CDS.paintDiagrams(); });
+    }); }, "400px");
+  }
+  var want = ['400 15px "LM Mono"', '700 15px "LM Mono"', '400 15px "Google Sans"', '700 15px "Google Sans"'];
+  try { Promise.all(want.map(function (f) { return document.fonts.load(f); })).then(start, start); } catch (e) { start(); }
+  setTimeout(start, 1500);
+})();
+</script>
+</body>
+</html>

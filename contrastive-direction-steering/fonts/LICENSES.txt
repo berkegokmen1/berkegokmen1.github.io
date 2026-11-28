@@ -1,0 +1,7 @@
+Fonts in this folder
+
+GoogleSans-400/500/700.woff2   Google Sans, Copyright 2025 The Google Sans Project Authors (github.com/googlefonts/googlesans).
+                               SIL Open Font License 1.1 (openfontlicense.org). Subsets of the static fonts: Latin and Greek
+                               characters, arrows, mathematical operators.
+LMMono-400.woff2               Latin Modern Mono 10 and Latin Modern Mono Light 10 (bold), Copyright 2003, 2009 B. Jackowski and
+LMMono-700.woff2               J. M. Nowacki (on behalf of TeX users groups). GUST Font License. Converted to woff2, unchanged otherwise.
