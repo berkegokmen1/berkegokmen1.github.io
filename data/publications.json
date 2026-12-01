@@ -1,8 +1,8 @@
 [
   {
     "id": "hidden-skills",
-    "venue": "In submission",
-    "venueKey": "preprint",
+    "venue": "arXiv 2026",
+    "venueKey": "arxiv",
     "title": "Unlocking Hidden Skills of Generalist Robot Policies by Steering Them in the Right Direction",
     "shortTitle": "Unlocking Hidden Skills",
     "authors": "Ahmet Berke Gökmen, Atakan Topcu, Fiona Ryan, Yutong Bai, Sergey Levine, Trevor Darrell",
@@ -15,7 +15,7 @@
     "links": [
       {
         "label": "Paper",
-        "href": "contrastive-direction-steering/"
+        "href": "https://arxiv.org/abs/2611.39249"
       },
       {
         "label": "Project",
@@ -23,7 +23,7 @@
       },
       {
         "label": "Code",
-        "href": "contrastive-direction-steering/"
+        "href": "https://github.com/berkegokmen1/contrastive-direction-steering"
       }
     ],
     "world": {

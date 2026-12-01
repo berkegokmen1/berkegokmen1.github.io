@@ -2,9 +2,9 @@
 (function () {
   // ---- ALL LINKS OF THE PAGE ARE HERE. Fill a URL to switch a button on; an empty button is shown as "coming soon".
   var LINKS = {
-    paper: "",            // the PDF: "https://arxiv.org/pdf/XXXX.XXXXX", or "paper.pdf" (a file next to index.html)
-    arxiv: "",            // "https://arxiv.org/abs/XXXX.XXXXX"
-    code: "",             // the GitHub repository
+    paper: "https://arxiv.org/pdf/2611.39249",   // the PDF
+    arxiv: "https://arxiv.org/abs/2611.39249",
+    code: "https://github.com/berkegokmen1/contrastive-direction-steering",   // README only until the code is released
     x: "",                // the post on X
     bibtex: "#cite"
   };
