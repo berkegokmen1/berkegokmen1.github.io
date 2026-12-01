@@ -5,7 +5,7 @@
     paper: "https://arxiv.org/pdf/2611.39249",   // the PDF
     arxiv: "https://arxiv.org/abs/2611.39249",
     code: "https://github.com/berkegokmen1/contrastive-direction-steering",   // README only until the code is released
-    x: "",                // the post on X
+    x: "https://x.com/berkegokmen_/status/2127779745769378170",   // the post on X
     bibtex: "#cite"
   };
   // ---- author pages: a name with a URL becomes a link, a name without one stays plain text
