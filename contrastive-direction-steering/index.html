@@ -19,47 +19,8 @@
 <link rel="canonical" href="https://berkegokmen1.github.io/contrastive-direction-steering/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
-<meta name="robots" content="noindex, nofollow">
-<script>document.documentElement.classList.add("gate");</script>
-<style>
-html.gate body > *:not(#gate) { display: none !important; }
-html:not(.gate) #gate { display: none; }
-#gate { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; box-sizing: border-box; }
-#gate form { max-width: 900px; text-align: center; }
-#gate h1 { font-size: clamp(24px, 3vw, 34px); line-height: 1.2; font-weight: 500; margin: 0 0 14px; color: var(--ink); max-width: none; }
-#gate p { color: var(--mute); margin: 0 auto 24px; font-size: 17px; max-width: none; }
-#gate .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-#gate input { font: inherit; font-size: 16px; padding: 11px 18px; border: 1px solid var(--line); border-radius: 999px; width: 220px; max-width: 100%; background: #fff; color: var(--ink); }
-#gate input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
-#gate button { font: inherit; font-size: 16px; font-weight: 500; padding: 11px 24px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; }
-#gate button:hover { background: #fff; color: var(--ink); }
-#gate .err { margin: 14px 0 0; color: #b42318; font-size: 15.5px; }
-</style>
 </head>
 <body>
-<div id="gate">
-  <form id="gateForm" autocomplete="off">
-    <h1>Unlocking Hidden Skills of Generalist Robot Policies<br>by Steering Them in the Right Direction</h1>
-    <p>This page is private for now. Enter the password to open it.</p>
-    <div class="row"><input id="gatePw" type="password" placeholder="Password" aria-label="Password" autofocus><button type="submit">Open</button></div>
-    <p class="err" id="gateErr" hidden>Wrong password.</p>
-  </form>
-</div>
-<script>
-(function () {
-  var H = "aadf3aaf70b06c4cac05d56818ef0b3be58bc4a8e45b942413e96dd0ec3aedb8", f = document.getElementById("gateForm"), pw = document.getElementById("gatePw"), err = document.getElementById("gateErr");
-  function hex(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
-  f.addEventListener("submit", function (e) {
-    e.preventDefault();
-    crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw.value.trim())).then(function (d) {
-      if (hex(d) !== H) { err.hidden = false; pw.select(); return; }
-      var g = document.getElementById("gate"); g.parentNode.removeChild(g);
-      document.documentElement.classList.remove("gate"); window.scrollTo(0, 0);
-      window.__cdsOpen = true; if (window.__cdsGo) window.__cdsGo();       // start the page's scripts now
-    });
-  });
-})();
-</script>
 <a class="skip" href="#main">Skip to the content</a>
 <nav id="nav" aria-label="Sections of the page">
   <div class="navin">
@@ -289,7 +250,6 @@ html:not(.gate) #gate { display: none; }
   }
   var started = false;
   function start() {
-    if (!window.__cdsOpen) { window.__cdsGo = start; return; }   // the password box is still up
     if (started) return; started = true;
     load(["data/real_all.js", "data/sim.js", "js/common.js", "js/lazy.js", "js/real.js", "js/hero.js", "js/site.js", "js/fx.js"], function () {
     });
